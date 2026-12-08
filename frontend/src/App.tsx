@@ -1,25 +1,22 @@
+import { useAuth } from './contexts/AuthContext';
+import Login from './pages/Login';
+
 export default function App() {
+  const { user, logout } = useAuth();
+
+  if (!user) {
+    return <Login />;
+  }
+
   return (
     <main className="preview">
-      <span className="eyebrow">
-        STOCKSENSE / INVENTÁRIO
-      </span>
+      <h1>Olá, {user.name}!</h1>
 
-      <h1>Gestão inteligente de estoque.</h1>
+      <p>Autenticação realizada com sucesso.</p>
 
-      <p className="muted">
-        Interface inicial do StockSense.
-      </p>
-
-      <div className="panel stack">
-        <h2>Ambiente de desenvolvimento</h2>
-
-        <p>Pronto para integrar com a API.</p>
-
-        <button className="primary" disabled>
-          Entrar em breve
-        </button>
-      </div>
+      <button onClick={logout}>
+        Sair
+      </button>
     </main>
   );
 }
